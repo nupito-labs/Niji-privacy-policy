@@ -32,7 +32,7 @@
 <body>
 
 <h1>Niji Privacy Policy</h1>
-<p class="updated">Last updated: 22 October 2026</p>
+<p class="updated">Last updated: 9 November 2026</p>
 <h2>The short version</h2>
 <p>Niji reads payment notifications on your phone, turns them into a spending record, and keeps that record on your phone. It has no servers. It does not have an account system. Your transaction history is never uploaded, sold, or shared with anyone, including us.</p>
 <p>Everything below is detail on that.</p>
@@ -68,7 +68,7 @@
 <h2>Backups, and the one case where data leaves your phone</h2>
 <p>If you choose to create a backup, Niji writes an encrypted file and asks you where to put it, using Android's standard file picker.</p>
 <ul>
-<li>The file is encrypted with AES-256-GCM using a <strong>recovery code shown once</strong> and never stored. We cannot open your backup. Neither can anyone who obtains the file without that code — and if you lose it, the backup cannot be recovered by us or anyone else.</li>
+<li>The file is encrypted with AES-256-GCM using a <strong>backup code</strong>. Niji makes one code the first time you back up and keeps it on your phone, encrypted with a key held by the Android Keystore, so later backups use the same code. Niji offers to save the code in <strong>Google Password Manager</strong>, using Google's own "Save password?" sheet, so you can restore on a new phone; you can say no, and then the code is shown for you to keep. The code is never sent to us. We cannot open your backup. Neither can anyone who obtains the file without that code — and if you lose it, the backup cannot be recovered by us or anyone else.</li>
 <li>Where the file goes is entirely your choice. **If you choose Google Drive or any other cloud location, the file is then held by that provider under their terms and privacy policy, not ours.** Niji is not told where you saved it.</li>
 </ul>
 <p>This only ever happens because you asked for it.</p>
@@ -98,9 +98,11 @@
 <p>The app includes these third-party components, none of which receives your transaction data:</p>
 <ul>
 <li><strong>SQLCipher</strong> — an on-device encryption library. Entirely local.</li>
-<li><strong>Google Play Billing</strong> — processes the subscription. Google receives purchase and billing information under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
+<li><strong>Google Play Billing</strong> — processes the subscription. Google receives purchase and billing information under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. The billing library also sends Google its own diagnostic logs (the library's version, the app's name, the phone model, and which billing steps ran), so Google can keep billing working. They hold no transaction data.</li>
 <li><strong>Google Play Integrity</strong> — verifies the install is legitimate. Also Google's.</li>
 <li><strong>Google Play In-App Review</strong> — shows Google's own "rate this app" sheet, if you choose to rate Niji. Google handles the rating; Niji is not told what you wrote.</li>
+<li><strong>Google Play In-App Updates</strong> — asks Google Play whether a newer version of Niji is available and lets you install it from inside the app. Google Play handles the check and the download; no transaction data is involved.</li>
+<li><strong>Google Password Manager</strong> (through Android's Credential Manager) — saves and later fills in your backup code, only if you choose to save it there. Google holds the code under its own privacy policy; it never holds the backup file unless you put that in Google Drive yourself.</li>
 </ul>
 <h2>Your control over your data</h2>
 <ul>
@@ -118,7 +120,7 @@
 <p>If this policy changes, the "last updated" date above changes with it. Material changes will be noted in the app's release notes.</p>
 <h2>Contact</h2>
 <p><a href="mailto:support@nupitolabs.co.in">support@nupitolabs.co.in</a></p>
-<p>Grievance contact: Omkar Bhanap, <a href="mailto:support@nupitolabs.co.in">support@nupitolabs.co.in</a></p>
+<p>Grievance Officer, nupito labs: <a href="mailto:support@nupitolabs.co.in">support@nupitolabs.co.in</a></p>
 
 <footer>
   <p>Published by nupito labs &middot; <a href="https://nupitolabs.co.in/">nupitolabs.co.in</a> &middot; <a href="terms/">Terms of Use</a></p>
