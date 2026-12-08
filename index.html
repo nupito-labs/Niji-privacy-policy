@@ -32,7 +32,7 @@
 <body>
 
 <h1>Niji Privacy Policy</h1>
-<p class="updated">Last updated: 9 November 2026</p>
+<p class="updated">Last updated: 7 December 2026</p>
 <h2>The short version</h2>
 <p>Niji reads payment notifications on your phone, turns them into a spending record, and keeps that record on your phone. It has no servers. It does not have an account system. Your transaction history is never uploaded, sold, or shared with anyone, including us.</p>
 <p>Everything below is detail on that.</p>
@@ -63,14 +63,15 @@
 <li><strong>Play Integrity</strong>, when Niji opens: the app's name, version and signing certificate, your Google Play licence status, and a device attestation token that Google Play services creates, so Google can confirm the app and the phone are genuine. Google encrypts this data, does not pass it to anyone else, and deletes it after a fixed period. Niji uses the result only to tell whether the app came from Play; it never reads your phone's identifiers itself.</li>
 </ul>
 <p>Neither one carries anything about your spending.</p>
-<p>Three more Google Play components use the connection, each only when you use it: <strong>In-App Review</strong> (if you choose to rate Niji), <strong>In-App Updates</strong> (to see whether a newer version is available) and <strong>Google Password Manager</strong>, through Android's Credential Manager (if you choose to save your backup code there). They are described under "Who your data is shared with" below. None of them carries anything about your spending.</p>
+<p>Four more Google Play components use the connection, each only when you use it: <strong>In-App Review</strong> (if you choose to rate Niji), <strong>In-App Updates</strong> (to see whether a newer version is available), <strong>Google Password Manager</strong>, through Android's Credential Manager (if you choose to save your backup code there), and <strong>Google Block Store</strong> (keeps your backup code with your Google account when you back up or restore). They are described under "Who your data is shared with" below. None of them carries anything about your spending.</p>
 <p>In this release, that is the whole of it — Niji code itself opens no connection of its own. (A currency-conversion feature exists in the code but its Settings toggle and entry point are switched off for this release; were it reachable, it would only ever send a currency code and a date to a public rate provider, never transaction data.)</p>
 <p>No part of your spending data is transmitted anywhere by Niji. The only exception is a message you choose to send us yourself (see "Messages you choose to send us").</p>
 <h2>Backups, and the one case where data leaves your phone</h2>
 <p>If you choose to create a backup, Niji writes an encrypted file and asks you where to put it, using Android's standard file picker.</p>
 <ul>
-<li>The file is encrypted with AES-256-GCM using a <strong>backup code</strong>. Niji makes one code the first time you back up and keeps it on your phone, encrypted with a key held by the Android Keystore, so later backups use the same code. Niji offers to save the code in <strong>Google Password Manager</strong>, using Google's own "Save password?" sheet, so you can restore on a new phone; you can say no, and then the code is shown for you to keep. The code is never sent to us. We cannot open your backup. Neither can anyone who obtains the file without that code — and if you lose it, the backup cannot be recovered by us or anyone else.</li>
-<li>Where the file goes is entirely your choice. **If you choose Google Drive or any other cloud location, the file is then held by that provider under their terms and privacy policy, not ours.** Niji is not told where you saved it.</li>
+<li>The file is encrypted with AES-256-GCM using a <strong>backup code</strong>. Niji makes one code the first time you back up and keeps it on your phone, encrypted with a key held by the Android Keystore, so later backups use the same code. Niji offers to save the code in <strong>Google Password Manager</strong>, using Google's own "Save password?" sheet, so you can restore on a new phone; you can say no, and then the code is shown for you to keep. When you back up or restore, Niji also hands the code to <strong>Google Block Store</strong>, so that after a reinstall or on a new phone set up from this one, Niji can find the code without you typing it. Block Store sends it to your Google account only when it is end-to-end encrypted there (your phone has a screen lock), so Google cannot read it; otherwise it stays on this phone. The code is never sent to us.</li>
+<li>Each backup file carries, unencrypted, the date it was made and the <strong>last four characters of its code</strong>, so Niji can tell you which code opens it. The other twelve characters are still far beyond guessing. We cannot open your backup. Neither can anyone who obtains the file without that code — and if you lose it, the backup cannot be recovered by us or anyone else.</li>
+<li>Where the file goes is entirely your choice. <strong>If you choose Google Drive or any other cloud location, the file is then held by that provider under their terms and privacy policy, not ours.</strong> Niji is not told where you saved it.</li>
 </ul>
 <p>This only ever happens because you asked for it.</p>
 <h2>Permissions, and why each exists</h2>
@@ -104,6 +105,7 @@
 <li><strong>Google Play In-App Review</strong> — shows Google's own "rate this app" sheet, if you choose to rate Niji. Google handles the rating; Niji is not told what you wrote.</li>
 <li><strong>Google Play In-App Updates</strong> — asks Google Play whether a newer version of Niji is available and lets you install it from inside the app. Google Play handles the check and the download; no transaction data is involved.</li>
 <li><strong>Google Password Manager</strong> (through Android's Credential Manager) — saves and later fills in your backup code, only if you choose to save it there. Google holds the code under its own privacy policy; it never holds the backup file unless you put that in Google Drive yourself.</li>
+<li><strong>Google Block Store</strong> (part of Google Play services) — keeps your backup code with your Google account, end-to-end encrypted, so Niji can find it again after a reinstall or on a new phone. Without a screen lock on the phone it is kept on the phone only. It holds only the code, never the backup file or anything about your spending. Each new code Niji saves replaces the old one.</li>
 </ul>
 <h2>Your control over your data</h2>
 <ul>
